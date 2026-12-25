@@ -1,0 +1,29 @@
+{
+  "records": [
+    {
+      "score": 0.9,
+      "truth": true
+    },
+    {
+      "score": 0.8,
+      "truth": true
+    },
+    {
+      "score": 0.6,
+      "truth": false
+    },
+    {
+      "score": 0.1,
+      "truth": false
+    }
+  ],
+  "thresholds": [
+    0,
+    0.6,
+    0.8,
+    1
+  ],
+  "operating_threshold": 0.8,
+  "min_precision": 0.9,
+  "min_recall": 0.9
+}

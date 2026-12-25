@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "samples": 4,
+    "thresholds": 4,
+    "policy_failures": 1
+  },
+  "details": {
+    "curve": [
+      {
+        "threshold": 0.0,
+        "tp": 2,
+        "fp": 2,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      {
+        "threshold": 0.6,
+        "tp": 2,
+        "fp": 1,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      {
+        "threshold": 0.8,
+        "tp": 2,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "threshold": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ],
+    "operating": {
+      "threshold": 0.6,
+      "tp": 2,
+      "fp": 1,
+      "tn": 1,
+      "fn": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "failures": [
+      "precision"
+    ]
+  }
+}
