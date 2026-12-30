@@ -1,28 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>ThresholdVistaLab · See classifier trade-offs at explicit thresholds without test-set selection.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#79dfff" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#79dfff" text-anchor="start">PRECISION  RECALL</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="46.9" font-weight="700" fill="#eff6ff" text-anchor="start">ThresholdVistaLab</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">See classifier trade-offs at explicit</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">thresholds without test-set selection.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#79dfff"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">policy_failures</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">ThresholdVistaLab</title>
+<desc id="desc">What does one false positive cost?</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#0e2328" stroke="none" stroke-width="1" />
+<path d="M692.00 310.00 L692.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M692.00 310.00 L692.00 298.37" fill="none" stroke="#595d82" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="692.00" cy="298.37" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M706.00 310.00 L706.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M706.00 310.00 L706.00 297.81" fill="none" stroke="#5c5f86" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="706.00" cy="297.81" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M720.00 310.00 L720.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M720.00 310.00 L720.00 297.07" fill="none" stroke="#5f6189" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="720.00" cy="297.07" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M734.00 310.00 L734.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M734.00 310.00 L734.00 296.09" fill="none" stroke="#62648d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="734.00" cy="296.09" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M748.00 310.00 L748.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748.00 310.00 L748.00 294.78" fill="none" stroke="#656690" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="748.00" cy="294.78" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M762.00 310.00 L762.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M762.00 310.00 L762.00 293.05" fill="none" stroke="#686894" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="762.00" cy="293.05" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M776.00 310.00 L776.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M776.00 310.00 L776.00 290.76" fill="none" stroke="#6b6a97" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="776.00" cy="290.76" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M790.00 310.00 L790.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M790.00 310.00 L790.00 287.76" fill="none" stroke="#6d6d9b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="790.00" cy="287.76" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M804.00 310.00 L804.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M804.00 310.00 L804.00 283.85" fill="none" stroke="#706f9e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="804.00" cy="283.85" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M818.00 310.00 L818.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M818.00 310.00 L818.00 278.81" fill="none" stroke="#7371a2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="818.00" cy="278.81" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M832.00 310.00 L832.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M832.00 310.00 L832.00 272.39" fill="none" stroke="#7673a5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="832.00" cy="272.39" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M846.00 310.00 L846.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M846.00 310.00 L846.00 264.33" fill="none" stroke="#7976a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="846.00" cy="264.33" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M860.00 310.00 L860.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M860.00 310.00 L860.00 254.41" fill="none" stroke="#7c78ac" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="860.00" cy="254.41" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M874.00 310.00 L874.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M874.00 310.00 L874.00 242.49" fill="none" stroke="#7f7ab0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="874.00" cy="242.49" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M888.00 310.00 L888.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M888.00 310.00 L888.00 228.58" fill="none" stroke="#827cb3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="888.00" cy="228.58" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M902.00 310.00 L902.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M902.00 310.00 L902.00 212.88" fill="none" stroke="#857eb6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="902.00" cy="212.88" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M916.00 310.00 L916.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M916.00 310.00 L916.00 195.81" fill="none" stroke="#8881ba" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="916.00" cy="195.81" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M930.00 310.00 L930.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M930.00 310.00 L930.00 178.00" fill="none" stroke="#8a83bd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="930.00" cy="178.00" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M944.00 310.00 L944.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M944.00 310.00 L944.00 160.19" fill="none" stroke="#8d85c1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="944.00" cy="160.19" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M958.00 310.00 L958.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M958.00 310.00 L958.00 143.12" fill="none" stroke="#9087c4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="958.00" cy="143.12" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M972.00 310.00 L972.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M972.00 310.00 L972.00 127.42" fill="none" stroke="#938ac8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="972.00" cy="127.42" r="4.00" fill="#c1adff" stroke="none" stroke-width="1" />
+<path d="M986.00 310.00 L986.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M986.00 310.00 L986.00 113.51" fill="none" stroke="#59b798" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="986.00" cy="113.51" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1000.00 310.00 L1000.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1000.00 310.00 L1000.00 101.59" fill="none" stroke="#5bba9a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1000.00" cy="101.59" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1014.00 310.00 L1014.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1014.00 310.00 L1014.00 91.67" fill="none" stroke="#5cbd9c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1014.00" cy="91.67" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1028.00 310.00 L1028.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1028.00 310.00 L1028.00 83.61" fill="none" stroke="#5ec19f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1028.00" cy="83.61" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1042.00 310.00 L1042.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1042.00 310.00 L1042.00 77.19" fill="none" stroke="#60c4a1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1042.00" cy="77.19" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1056.00 310.00 L1056.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 310.00 L1056.00 72.15" fill="none" stroke="#61c7a4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1056.00" cy="72.15" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1070.00 310.00 L1070.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1070.00 310.00 L1070.00 68.24" fill="none" stroke="#63caa6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1070.00" cy="68.24" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1084.00 310.00 L1084.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1084.00 310.00 L1084.00 65.24" fill="none" stroke="#64cda8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1084.00" cy="65.24" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1098.00 310.00 L1098.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1098.00 310.00 L1098.00 62.95" fill="none" stroke="#66d0ab" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1098.00" cy="62.95" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1112.00 310.00 L1112.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1112.00 310.00 L1112.00 61.22" fill="none" stroke="#68d4ad" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1112.00" cy="61.22" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1126.00 310.00 L1126.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1126.00 310.00 L1126.00 59.91" fill="none" stroke="#69d7af" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1126.00" cy="59.91" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1140.00 310.00 L1140.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1140.00 310.00 L1140.00 58.93" fill="none" stroke="#6bdab2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1140.00" cy="58.93" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1154.00 310.00 L1154.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1154.00 310.00 L1154.00 58.19" fill="none" stroke="#6cddb4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1154.00" cy="58.19" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M1168.00 310.00 L1168.00 40.00" fill="none" stroke="#3a4e51" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1168.00 310.00 L1168.00 57.63" fill="none" stroke="#6ee0b7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1168.00" cy="57.63" r="4.00" fill="#71e6bb" stroke="none" stroke-width="1" />
+<path d="M974.00 22.00 L974.00 329.00" fill="none" stroke="#ff9869" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<circle cx="974.00" cy="129.00" r="11.00" fill="#0e2328" stroke="#ff9869" stroke-width="3" />
+<text x="51.0" y="62.0" fill="#71e6bb" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >CLASSIFICATION  /  ERROR COST</text>
+<text x="46.0" y="168.0" fill="#e1f1ea" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="64.14" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >ThresholdVistaLab</text>
+<text x="46.0" y="227.0" fill="#e1f1ea" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="31.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >What does one false positive cost?</text>
+<text x="52.0" y="302.0" fill="#ff9869" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="610" text-anchor="start" letter-spacing="0" xml:space="preserve" >FP  ×  3     /     FN  ×  10</text>
 </svg>

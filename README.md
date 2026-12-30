@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="ThresholdVistaLab · See classifier trade-offs at explicit thresholds without test-set selection." width="100%">
-
-**Evaluate a fixed classifier threshold when missed positives and false alarms have different costs.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/ThresholdVistaLab/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+<img src="assets/banner.svg" alt="ThresholdVistaLab · What does one false positive cost?" width="100%">
 
-</div>
+**Evaluate binary classification thresholds with precision, recall and adjustable error costs to check a chosen operating point.**
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+[Interactive demo](#interactive-demo) · [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 An alarm at the 0.6 threshold is a false positive. At 3 units per false alarm, this single error breaks a budget of 2. A missed positive would cost 10 units.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python thresholdvistalab.py examples/error-cost.json --json
@@ -22,11 +18,20 @@ python thresholdvistalab.py examples/error-cost.json --json
 
 [Input](examples/error-cost.json) → [Full report](examples/error-cost.report.json) · `REVIEW` · exit `1`.
 
+<img src="assets/concept.svg" alt="At 0.6 one false positive costs 3, exceeding the limit of 2. At 0.8 this sample has no errors." width="100%">
+
+> Compare the full sweep before choosing a threshold. The example illustrates one set of costs and cannot establish a deployment threshold.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"samples":4,"thresholds":4,"policy_failures":1,"operating_cost":3}
 ```
+
+</details>
 
 ## How to interpret the cost curve
 
@@ -34,7 +39,15 @@ Specify `error_costs.fp` and `error_costs.fn` as integers from 0 to 10⁹ in the
 
 A score equal to a threshold counts as positive. The checker reports costs for the supplied thresholds without selecting a winner. Keep the operating threshold fixed for holdout evaluation. Precision and recall floors still apply independently.
 
-Open the [interactive demo](demo/index.html) locally and select **Error cost** to edit and rerun this case.
+## Interactive demo
+
+Open [demo/index.html](demo/index.html) locally. The **Error cost** example loads first.
+
+Switch the operating threshold from 0.6 to 0.8. The single false positive disappears and the example cost falls to zero.
+
+<img src="assets/browser.png" alt="Sweep thresholds, then inspect the errors at one operating point." width="100%">
+
+[Watch the walkthrough](assets/walkthrough.mp4) · 13.5 seconds, silent with English captions.
 
 ## Why ThresholdVistaLab?
 
@@ -42,13 +55,13 @@ Open the [interactive demo](demo/index.html) locally and select **Error cost** t
 - Precision drops at the operating point.
 - A threshold misses the recall target.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · policy_failures" width="100%">
+## How it works
+
+For binary scores, enumerate user-chosen thresholds and calculate class-sensitive metrics, including undefined precision/recall. A declared operating threshold is checked against a floor without choosing the best on test data.
 
 ## Quick start
 
-[Watch the walkthrough](assets/walkthrough.mp4) · 13.5 seconds, silent with English captions.
-
-Open [demo/index.html](demo/index.html) locally in your browser. Select either fixture or edit the input.
+You can also open [demo/index.html](demo/index.html), choose any of the three examples or edit the JSON, then select **Analyze**.
 
 Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
 
@@ -64,11 +77,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 thresholdvistalab examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="ThresholdVistaLab terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-For binary scores, enumerate user-chosen thresholds and calculate class-sensitive metrics, including undefined precision/recall. A declared operating threshold is checked against a floor without choosing the best on test data.
+<img src="assets/demo.svg" alt="ThresholdVistaLab terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -155,6 +164,8 @@ Descriptive performance curves only. Choose a threshold on validation data, not 
 [scikit-learn](https://github.com/scikit-learn/scikit-learn). Scikit-learn offers mature threshold tools. This project provides a small offline fixed-operating-point policy report and editable browser view.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

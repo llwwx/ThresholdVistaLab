@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.zh-CN.svg" alt="ThresholdVistaLab · 不自动选取测试集最优阈值，按指定阈值测量分类指标" width="100%">
-
-**误报与漏报代价不同时，量化固定分类阈值的代价。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/ThresholdVistaLab/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+<img src="assets/banner.zh-CN.svg" alt="ThresholdVistaLab · 一次误报的代价有多大？" width="100%">
 
-</div>
+**对照精确率、召回率和误报漏报代价，检查二分类模型选定的阈值是否满足要求。**
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+[交互演示](#交互演示) · [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+## 一分钟试跑
 
 阈值 0.6 处恰有一条误报。每条误报代价为 3，已经超过总预算 2。若出现漏报，每条代价为 10。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python thresholdvistalab.py examples/error-cost.json --json
@@ -22,11 +18,20 @@ python thresholdvistalab.py examples/error-cost.json --json
 
 [输入](examples/error-cost.json) → [完整报告](examples/error-cost.report.json)，`REVIEW`，退出码 `1`。
 
+<img src="assets/concept.zh-CN.svg" alt="阈值为 0.6 时出现一次误报，代价为 3，超过上限 2。这个样本在 0.8 时没有分类错误。" width="100%">
+
+> 选阈值前先查看完整扫描结果。本例只展示给定代价下的表现，不能据此决定部署阈值。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"samples":4,"thresholds":4,"policy_failures":1,"operating_cost":3}
 ```
+
+</details>
 
 ## 怎样解读代价曲线
 
@@ -34,7 +39,15 @@ python thresholdvistalab.py examples/error-cost.json --json
 
 分数等于阈值时计为正例。工具列出给定阈值的代价，不自动选择最佳阈值。保留集评估应固定工作点，精确率和召回率下限仍独立生效。
 
-在本地打开[交互示例](demo/index.html)，选择 **Error cost** 即可修改输入并重算。
+## 交互演示
+
+在本地打开 [demo/index.html](demo/index.html)，点击右上角的 **简体中文**。页面默认载入 **错误代价** 样例。
+
+把工作阈值从 0.6 改为 0.8。唯一一次误报消失，样例代价降至零。
+
+<img src="assets/browser.png" alt="扫描一组阈值，查看选定工作点的分类错误。" width="100%">
+
+[观看中文演示](assets/walkthrough.zh-CN.mp4) · 13.5 秒，无声，中文字幕。
 
 ## 为什么用 ThresholdVistaLab
 
@@ -42,13 +55,13 @@ python thresholdvistalab.py examples/error-cost.json --json
 - 工作点的精确率下降。
 - 阈值未满足召回率目标。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · policy_failures" width="100%">
+## 工作原理
+
+在给定阈值上逐点计算二分类指标。分母为零的精确率或召回率标记为 `null`。固定工作点只与指定下限比较，不用测试集挑选阈值。
 
 ## 快速开始
 
-[观看中文演示](assets/walkthrough.zh-CN.mp4) · 13.5 秒，无声，中文字幕。
-
-下载仓库后，在浏览器中打开 [demo/index.html](demo/index.html)，可选择内置样例或直接修改输入。
+也可以打开 [demo/index.html](demo/index.html)，切换到中文后任选三组样例之一，或编辑 JSON 并点击 **重新分析**。
 
 在仓库根目录使用 **Python 3.11 或更高版本** 即可运行，只需标准库。
 
@@ -64,11 +77,7 @@ thresholdvistalab examples/clean.json --json
 thresholdvistalab examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="ThresholdVistaLab 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-在给定阈值上逐点计算二分类指标。分母为零的精确率或召回率标记为 `null`。固定工作点只与指定下限比较，不用测试集挑选阈值。
+<img src="assets/demo.zh-CN.svg" alt="ThresholdVistaLab 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -155,6 +164,8 @@ thresholdvistalab [-h] [--version] [--json] input
 [scikit-learn](https://github.com/scikit-learn/scikit-learn) 提供分类阈值分析工具。ThresholdVistaLab 支持离线核对事先指定的工作点，并提供可编辑的本地浏览器示例。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
