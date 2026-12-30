@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="ThresholdVistaLab · 不自动选取测试集最优阈值，按指定阈值测量分类指标" width="100%">
 
-**不自动选取测试集最优阈值，按指定阈值测量分类指标**
+**误报与漏报代价不同时，量化固定分类阈值的代价。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,30 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+阈值 0.6 处恰有一条误报。每条误报代价为 3，已经超过总预算 2。若出现漏报，每条代价为 10。
+
+```bash
+python thresholdvistalab.py examples/error-cost.json --json
+```
+
+[输入](examples/error-cost.json) → [完整报告](examples/error-cost.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"samples":4,"thresholds":4,"policy_failures":1,"operating_cost":3}
+```
+
+## 怎样解读代价曲线
+
+设置 `error_costs.fp` 和 `error_costs.fn`，二者均为 0 到 10⁹ 的整数且单位一致。每个曲线点都报告 `cost = 误报数 × 误报单价 + 漏报数 × 漏报单价`。可选的整数 `max_total`（0 到 2 × 10¹⁵）只约束 `operating_threshold`，使用时必须提供该工作点。恰好等于上限时通过。
+
+分数等于阈值时计为正例。工具列出给定阈值的代价，不自动选择最佳阈值。保留集评估应固定工作点，精确率和召回率下限仍独立生效。
+
+在本地打开[交互示例](demo/index.html)，选择 **Error cost** 即可修改输入并重算。
 
 ## 为什么用 ThresholdVistaLab
 

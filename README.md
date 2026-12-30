@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="ThresholdVistaLab · See classifier trade-offs at explicit thresholds without test-set selection." width="100%">
 
-**See classifier trade-offs at explicit thresholds without test-set selection.**
+**Evaluate a fixed classifier threshold when missed positives and false alarms have different costs.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,30 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+An alarm at the 0.6 threshold is a false positive. At 3 units per false alarm, this single error breaks a budget of 2. A missed positive would cost 10 units.
+
+```bash
+python thresholdvistalab.py examples/error-cost.json --json
+```
+
+[Input](examples/error-cost.json) → [Full report](examples/error-cost.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"samples":4,"thresholds":4,"policy_failures":1,"operating_cost":3}
+```
+
+## How to interpret the cost curve
+
+Specify `error_costs.fp` and `error_costs.fn` as integers from 0 to 10⁹ in the same units. Every curve row reports `cost = fp × false-positive cost + fn × false-negative cost`. The optional integer `max_total` (0 to 2 × 10¹⁵) applies only at `operating_threshold` and requires that field. Equality passes.
+
+A score equal to a threshold counts as positive. The checker reports costs for the supplied thresholds without selecting a winner. Keep the operating threshold fixed for holdout evaluation. Precision and recall floors still apply independently.
+
+Open the [interactive demo](demo/index.html) locally and select **Error cost** to edit and rerun this case.
 
 ## Why ThresholdVistaLab?
 
