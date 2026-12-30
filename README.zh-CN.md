@@ -68,7 +68,7 @@ thresholdvistalab examples/flagged.json
 
 ## 工作原理
 
-records 提供 [0,1] 内的 score 和布尔 truth。按大于等于 thresholds 中各阈值计正例，在 operating_threshold 核对 min_precision 与 min_recall。
+在给定阈值上逐点计算二分类指标。分母为零的精确率或召回率标记为 `null`。固定工作点只与指定下限比较，不用测试集挑选阈值。
 
 ## 集成示例
 
@@ -110,7 +110,7 @@ thresholdvistalab examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`records` 中的 `score` 和 `thresholds` 中的阈值均在 [0, 1] 内，`truth` 为布尔值。分数等于阈值时计为正例。设置 `min_precision` 或 `min_recall` 时必须提供 `operating_threshold`，只在该工作点核对下限。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -149,6 +149,10 @@ thresholdvistalab [-h] [--version] [--json] input
 ## 适用范围与限制
 
 阈值应在验证集选定，保留集仅用于评估。
+
+## 相关项目
+
+[scikit-learn](https://github.com/scikit-learn/scikit-learn) 提供分类阈值分析工具。ThresholdVistaLab 支持离线核对事先指定的工作点，并提供可编辑的本地浏览器示例。
 
 ## 开发验证
 
